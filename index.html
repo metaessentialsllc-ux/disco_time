@@ -1,0 +1,1409 @@
+
+All projects
+Loom > Requirements workflow
+Assist PMs and Delivery consultants in creating requirements and user stories from customer discovery meetings' Loom transcripts
+Created by you
+·
+Shared
+
+
+
+How can I help you today?
+
+Your chats
+Activity
+Your chats are private until shared
+Customer discovery questions framework
+Last message 4 minutes ago
+Judicial Council of Georgia desktop support requirements
+Last message 1 hour ago
+Shared
+Requirements document from Loom transcript
+Last message 4 hours ago
+Instructions
+All project users
+Loom Discovery → Requirements → Jira Workflow Purpose This project converts customer-facing discovery meeting transcripts (from Loom or any source) into structured requirements, user stories with acceptance criteria, and Jira issues. /requirements-doc-generator
+
+Files
+All project users
+2% of project capacity used
+
+itsm_discovery_guide.html
+1,360 lines
+
+html
+
+
+resourcesITSM Tech Sales Discovery Question Library140426204003.pdf
+pdf
+
+
+resourcesService Request Management Solution Play140426204405.pdf
+pdf
+
+
+
+itsm_discovery_guide.html
+61.11 KB •1,360 lines
+•
+Formatting may be inconsistent from source
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ITSM Discovery Playbook</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #14171f;
+    --border: #1f2535;
+    --accent: #3b6fff;
+    --accent2: #00d4aa;
+    --accent3: #ff6b35;
+    --warn: #ffb347;
+    --text: #e8eaf2;
+    --muted: #7a8099;
+    --tag-bg: #1a2040;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #0a0d18 0%, #0f1626 50%, #0d1420 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 48px 40px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(59,111,255,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 200px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(0,212,170,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 12px;
+  }
+  header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  header h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .header-sub {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 560px;
+    font-weight: 300;
+  }
+  .header-meta {
+    display: flex;
+    gap: 24px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+  .meta-pill {
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    color: var(--muted);
+  }
+  .meta-pill span { color: var(--accent2); }
+
+  /* NAV */
+  nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .nav-btn {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 14px 18px;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover { color: var(--text); }
+  .nav-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* MAIN */
+  main { padding: 32px 40px; max-width: 1100px; }
+
+  /* SECTION */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* PHASE CARD */
+  .phase-intro {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .phase-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+  .phase-intro h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 6px;
+  }
+  .phase-intro p { color: var(--muted); font-size: 14px; }
+
+  /* QUESTION GROUPS */
+  .q-group { margin-bottom: 32px; }
+  .q-group-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .q-group-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .q-group-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .q-badge {
+    margin-left: auto;
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 2px 10px;
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    color: var(--muted);
+  }
+
+  /* QUESTION CARD */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .q-card:hover { border-color: #2a3550; }
+  .q-card.starred { border-left: 3px solid var(--warn); }
+  .q-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 18px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .q-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    flex-shrink: 0;
+    margin-top: 3px;
+    min-width: 28px;
+  }
+  .q-text {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  .q-star {
+    font-size: 14px;
+    flex-shrink: 0;
+    opacity: 0.7;
+  }
+  .q-chevron {
+    flex-shrink: 0;
+    color: var(--muted);
+    transition: transform 0.2s;
+    font-size: 12px;
+    margin-top: 4px;
+  }
+  .q-card.open .q-chevron { transform: rotate(180deg); }
+  .q-body {
+    display: none;
+    padding: 0 18px 16px 58px;
+  }
+  .q-card.open .q-body { display: block; }
+  .q-context {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 12px;
+    line-height: 1.6;
+  }
+  .q-follow-ups { margin-top: 12px; }
+  .q-follow-ups-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent2);
+    margin-bottom: 8px;
+  }
+  .q-follow-up-item {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 13px;
+    color: #a0a8c0;
+  }
+  .q-follow-up-item::before {
+    content: '→';
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  .q-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .q-tag {
+    background: rgba(59,111,255,0.1);
+    border: 1px solid rgba(59,111,255,0.25);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    color: var(--accent);
+  }
+  .q-tag.red {
+    background: rgba(255,107,53,0.1);
+    border-color: rgba(255,107,53,0.25);
+    color: var(--accent3);
+  }
+  .q-tag.green {
+    background: rgba(0,212,170,0.1);
+    border-color: rgba(0,212,170,0.25);
+    color: var(--accent2);
+  }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+    padding: 14px 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* SCORECARD TAB */
+  .scorecard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .score-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+  }
+  .score-card h3 {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 16px;
+    font-family: 'DM Mono', monospace;
+  }
+  .score-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 13px;
+  }
+  .score-label { flex: 1; color: var(--muted); }
+  .score-dots {
+    display: flex;
+    gap: 4px;
+  }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--border);
+  }
+  .dot.filled { background: var(--accent); }
+  .dot.warn { background: var(--warn); }
+  .dot.green { background: var(--accent2); }
+
+  /* TIPS */
+  .tip-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 14px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .tip-icon { font-size: 20px; flex-shrink: 0; }
+  .tip-card h3 { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  .tip-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* SUMMARY BANNER */
+  .summary-banner {
+    background: linear-gradient(90deg, rgba(59,111,255,0.08), rgba(0,212,170,0.06));
+    border: 1px solid rgba(59,111,255,0.2);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .summary-banner strong { color: var(--text); }
+
+  @media (max-width: 640px) {
+    header, nav, main { padding-left: 20px; padding-right: 20px; }
+    .q-body { padding-left: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-eyebrow">Atlassian ITSM · Sales Enablement</div>
+  <h1>Discovery <em>Playbook</em></h1>
+  <p class="header-sub">A structured guide to running bulletproof ITSM discovery conversations — so your team knows what to ask, why it matters, and where it leads.</p>
+  <div class="header-meta">
+    <div class="meta-pill"><span>48</span> questions</div>
+    <div class="meta-pill"><span>8</span> practice areas</div>
+    <div class="meta-pill">JSM · Confluence · Insight</div>
+  </div>
+</header>
+
+<nav>
+  <button class="nav-btn active" onclick="showSection('opener')">🎯 Opener</button>
+  <button class="nav-btn" onclick="showSection('service-desk')">🖥 Service Desk</button>
+  <button class="nav-btn" onclick="showSection('incidents')">🚨 Incidents</button>
+  <button class="nav-btn" onclick="showSection('change')">🔄 Change</button>
+  <button class="nav-btn" onclick="showSection('assets')">📦 Assets</button>
+  <button class="nav-btn" onclick="showSection('knowledge')">📚 Knowledge</button>
+  <button class="nav-btn" onclick="showSection('strategy')">🧭 Strategy</button>
+  <button class="nav-btn" onclick="showSection('tips')">💡 Tips & Scoring</button>
+</nav>
+
+<main>
+
+<!-- ====== OPENER ====== -->
+<div class="section active" id="opener">
+  <div class="phase-intro">
+    <div class="phase-icon">🎯</div>
+    <div>
+      <h2>Opening the Conversation</h2>
+      <p>These 10 questions set the stage. Ask them in sequence — each answer unlocks the right follow-up in the specialist sections. Never skip the current-vendor question; it reveals timeline, sentiment, and political dynamics.</p>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item">⭐ <span>Priority — never skip these</span></div>
+    <div class="legend-item">▾ <span>Click any question to expand follow-ups & context</span></div>
+    <div class="legend-item">🔵 <span>JSM opportunity</span></div>
+    <div class="legend-item">🟠 <span>Red flag / deal signal</span></div>
+  </div>
+
+  <div class="q-group">
+    <div class="q-group-header">
+      <span class="q-group-label">Block 1</span>
+      <span class="q-group-title">Business Context</span>
+      <span class="q-badge">3 Qs</span>
+    </div>
+
+    <div class="q-card starred" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">O-01</span>
+        <span class="q-text">What are the most important business and technology initiatives your team is supporting right now?</span>
+        <span class="q-star">⭐</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">This is your icebreaker and your map. You're listening for transformation language — "cloud migration," "DevSecOps," "digital workplace." It signals they're already on a journey and ITSM is a vehicle, not just a tool.</p>
+        <div class="q-follow-ups">
+          <div class="q-follow-ups-label">Follow-up probes</div>
+          <div class="q-follow-up-item">Which of these depends on IT moving faster or more reliably?</div>
+          <div class="q-follow-up-item">Is there an exec mandate driving any of this?</div>
+          <div class="q-follow-up-item">Where does IT feel most like a bottleneck today?</div>
+        </div>
+        <div class="q-tags">
+          <span class="q-tag">strategic fit</span>
+          <span class="q-tag green">transformation signal</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">O-02</span>
+        <span class="q-text">How would you describe IT's responsiveness to the needs of the business today?</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">A soft way to surface pain without putting anyone on the defensive. Negative answers reveal priority — slow incident response, request backlog, poor self-service. Positive answers tell you where they think they're strong (test it later).</p>
+        <div class="q-follow-ups">
+          <div class="q-follow-ups-label">Follow-up probes</div>
+          <div class="q-follow-up-item">What does "slow" look like in hours or days for your business teams?</div>
+          <div class="q-follow-up-item">Do you have SLA data to back that up, or is it more anecdotal?</div>
+        </div>
+        <div class="q-tags">
+          <span class="q-tag">pain discovery</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">O-03</span>
+        <span class="q-text">What are the top 2–3 challenges your IT organization is facing this year?</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">Let them lead. Common answers: tool sprawl, team silos, lack of self-service adoption, cost pressure, headcount freeze. Map each challenge to a JSM capability before you're done with discovery.</p>
+        <div class="q-follow-ups">
+          <div class="q-follow-ups-label">Follow-up probes</div>
+          <div class="q-follow-up-item">Which of these is being tracked as an OKR or exec KPI?</div>
+          <div class="q-follow-up-item">Which has been a problem the longest?</div>
+        </div>
+        <div class="q-tags">
+          <span class="q-tag">pain discovery</span>
+          <span class="q-tag">priority mapping</span>
+        </div>
+      </div>
+    </div>
+  </div><!-- /block 1 -->
+
+  <div class="q-group">
+    <div class="q-group-header">
+      <span class="q-group-label">Block 2</span>
+      <span class="q-group-title">Current Vendor & Decision</span>
+      <span class="q-badge">4 Qs</span>
+    </div>
+
+    <div class="q-card starred" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">O-04</span>
+        <span class="q-text">What ITSM solution are you currently using, and how would you describe your relationship with that vendor?</span>
+        <span class="q-star">⭐</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">The single most important competitive question. Vendor sentiment drives timeline and openness. Frustration = urgency. Ambivalence = you need to create urgency. Watch for: "it's too expensive," "it's too rigid," "it doesn't work with our dev teams."</p>
+        <div class="q-follow-ups">
+          <div class="q-follow-ups-label">Follow-up probes</div>
+          <div class="q-follow-up-item">What's the #1 thing you wish it did differently?</div>
+          <div class="q-follow-up-item">Is there a renewal date or contract event driving the timeline?</div>
+          <div class="q-follow-up-item">Is the vendor proposing an upgrade or new version that changes the cost?</div>
+        </div>
+        <div class="q-tags">
+          <span class="q-tag red">competitive intel</span>
+          <span class="q-tag">timeline signal</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card starred" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">O-05</span>
+        <span class="q-text">What's driving the decision to look at alternatives — price, adaptability, developer alignment, or something else?</span>
+        <span class="q-star">⭐</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">Forces them to rank their own buying criteria before you pitch. Price answers: lead with TCO and Atlassian's seat-based pricing. Adaptability: lead with no-code automation and Jira forms. Dev alignment: lead with the JSM + Jira Software connection story.</p>
+        <div class="q-follow-ups">
+          <div class="q-follow-ups-label">Follow-up probes</div>
+          <div class="q-follow-up-item">If you had to pick one, what matters most in the final decision?</div>
+          <div class="q-follow-up-item">Who else is involved in making that call?</div>
+        </div>
+        <div class="q-tags">
+          <span class="q-tag red">buying criteria</span>
+          <span class="q-tag">positioning signal</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">O-06</span>
+        <span class="q-text">What's your rough timeframe for making a decision?</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">Qualification question. Under 90 days = active deal. 6+ months = nurture. No timeline = you may be talking to someone without budget authority.</p>
+        <div class="q-follow-ups">
+          <div class="q-follow-ups-label">Follow-up probes</div>
+          <div class="q-follow-up-item">Is that driven by a contract date, a budget cycle, or a business deadline?</div>
+          <div class="q-follow-up-item">Who has to sign off before you can move?</div>
+        </div>
+        <div class="q-tags">
+          <span class="q-tag">qualification</span>
+          <span class="q-tag red">timeline</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">O-07</span>
+        <span class="q-text">Does your organization currently use any Atlassian products — in IT or on the dev/engineering side?</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">Determines if this is a land or an expand. Existing Jira Software / Confluence users already trust the platform — your job is to extend it. Net-new customers need the broader Atlassian story first.</p>
+        <div class="q-follow-ups">
+          <div class="q-follow-ups-label">Follow-up probes</div>
+          <div class="q-follow-up-item">Which teams use it and for what?</div>
+          <div class="q-follow-up-item">Is there an existing Atlassian Cloud contract we could attach to?</div>
+        </div>
+        <div class="q-tags">
+          <span class="q-tag green">land & expand</span>
+          <span class="q-tag">platform fit</span>
+        </div>
+      </div>
+    </div>
+  </div><!-- /block 2 -->
+
+  <div class="q-group">
+    <div class="q-group-header">
+      <span class="q-group-label">Block 3</span>
+      <span class="q-group-title">Org Structure & Scope</span>
+      <span class="q-badge">3 Qs</span>
+    </div>
+
+    <div class="q-card starred" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">O-08</span>
+        <span class="q-text">Walk me through your support org structure — how are teams aligned to support the business?</span>
+        <span class="q-star">⭐</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">This reveals tier depth, centralization, and dev-to-IT handoff friction. Heavy tier structures (L1/L2/L3) are a Gartner-identified source of slow support — and a perfect setup for the JSM swarming/collaboration story.</p>
+        <div class="q-follow-ups">
+          <div class="q-follow-ups-label">Follow-up probes</div>
+          <div class="q-follow-up-item">How many full-time agents are on the service desk today?</div>
+          <div class="q-follow-up-item">Do your dev and IT teams share any tools or workflows, or are they siloed?</div>
+          <div class="q-follow-up-item">Do you work with external vendors via ticket ebonding?</div>
+        </div>
+        <div class="q-tags">
+          <span class="q-tag">org design</span>
+          <span class="q-tag green">swarming opp</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">O-09</span>
+        <span class="q-text">Which ITSM practices are in scope as you evaluate a new solution?</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">Scopes the deal. Core practices: service desk, request management, incident, problem, change, asset, CMDB, knowledge. Each adds seats and complexity — and each has a dedicated JSM module. This answer sizes the opportunity.</p>
+        <div class="q-follow-ups">
+          <div class="q-follow-ups-label">Follow-up probes</div>
+          <div class="q-follow-up-item">Are all of these in phase 1, or are some for a later rollout?</div>
+          <div class="q-follow-up-item">Do you have any release management or demand management needs too?</div>
+        </div>
+        <div class="q-tags">
+          <span class="q-tag">deal sizing</span>
+          <span class="q-tag">scope</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">O-10</span>
+        <span class="q-text">Which of those practices are a priority for improvement or transformation — and why?</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">Forces prioritization. Lets you build a phased proposal with quick wins in phase 1. Matching their #1 pain to a fast JSM capability dramatically shortens the sales cycle.</p>
+        <div class="q-follow-ups">
+          <div class="q-follow-ups-label">Follow-up probes</div>
+          <div class="q-follow-up-item">If we could fix one thing in 90 days, what would have the most impact?</div>
+          <div class="q-follow-up-item">Is that the view of IT leadership, or is it the exec team's ask too?</div>
+        </div>
+        <div class="q-tags">
+          <span class="q-tag">priority</span>
+          <span class="q-tag green">quick win</span>
+        </div>
+      </div>
+    </div>
+  </div><!-- /block 3 -->
+</div><!-- /opener section -->
+
+<!-- ====== SERVICE DESK ====== -->
+<div class="section" id="service-desk">
+  <div class="phase-intro">
+    <div class="phase-icon">🖥</div>
+    <div>
+      <h2>Service Desk & Request Management</h2>
+      <p>The heart of every ITSM deal. These questions uncover catalog maturity, self-service failure, automation gaps, and the approval/SLA story — all direct JSM differentiators.</p>
+    </div>
+  </div>
+
+  <div class="q-group">
+    <div class="q-group-header">
+      <span class="q-group-label">Block 1</span>
+      <span class="q-group-title">Channels & Self-Service</span>
+      <span class="q-badge">5 Qs</span>
+    </div>
+
+    <div class="q-card starred" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">SD-01</span>
+        <span class="q-text">What support channels do you currently offer employees — email, portal, chat, virtual agent?</span>
+        <span class="q-star">⭐</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">Email-heavy organizations are an easy win: JSM reduces email volume by ~30% on average. Chat mentions open the Slack/Teams OOB integration story. Virtual agent is a JSM native capability — don't miss it.</p>
+        <div class="q-follow-ups">
+          <div class="q-follow-ups-label">Follow-up probes</div>
+          <div class="q-follow-up-item">What percentage of requests come in via email vs. portal today?</div>
+          <div class="q-follow-up-item">Are you happy with chat support, or is it ad hoc?</div>
+        </div>
+        <div class="q-tags"><span class="q-tag green">30% email reduction</span><span class="q-tag">virtual agent</span></div>
+      </div>
+    </div>
+
+    <div class="q-card starred" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">SD-02</span>
+        <span class="q-text">Do you have a self-service portal or request catalog today? How would you rate its quality — minimal, moderate, or advanced?</span>
+        <span class="q-star">⭐</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">Most say "minimal" or "it exists but nobody uses it." That's the pain. JSM's catalog is cited as one of its easiest to build and maintain — lead with that. Ask why adoption is low before assuming it's a tech problem.</p>
+        <div class="q-follow-ups">
+          <div class="q-follow-ups-label">Follow-up probes</div>
+          <div class="q-follow-up-item">Why do you think employees don't use it?</div>
+          <div class="q-follow-up-item">How long does it take an admin to add a new catalog item today?</div>
+          <div class="q-follow-up-item">Do you have a "shift left" or Level 0 initiative underway?</div>
+        </div>
+        <div class="q-tags"><span class="q-tag">catalog maturity</span><span class="q-tag green">shift left</span></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">SD-03</span>
+        <span class="q-text">Walk me through the process for one of your most common employee service requests end-to-end.</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">The best question to surface real workflow pain. Listen for: manual hand-offs, unclear ownership, back-and-forth emails for missing info, approval delays. Each of those maps to a JSM feature.</p>
+        <div class="q-follow-ups">
+          <div class="q-follow-ups-label">Follow-up probes</div>
+          <div class="q-follow-up-item">Where does that process slow down most?</div>
+          <div class="q-follow-up-item">How many teams touch that ticket before it's resolved?</div>
+        </div>
+        <div class="q-tags"><span class="q-tag">workflow mapping</span></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">SD-04</span>
+        <span class="q-text">In what capacity do you use automation today? What percentage of your catalog has any automation?</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">Most teams say "very little" or "we scripted something years ago that we're scared to touch." JSM's no-code automation is a genuine differentiator here. Emphasize: no scripting required, built-in rules for routing/escalation/categorization.</p>
+        <div class="q-follow-ups">
+          <div class="q-follow-ups-label">Follow-up probes</div>
+          <div class="q-follow-up-item">What tasks do your agents do manually today that feel repetitive?</div>
+          <div class="q-follow-up-item">Do you have the dev resources to build custom automations, or do you need something out-of-the-box?</div>
+        </div>
+        <div class="q-tags"><span class="q-tag green">no-code automation</span></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">SD-05</span>
+        <span class="q-text">What SLAs do you track for service requests, and how do you measure CSAT?</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">Gaps in SLA tracking = no accountability. If they don't measure CSAT, they're flying blind on employee satisfaction. JSM handles both natively — SLA timers, breach notifications, and built-in CSAT surveys.</p>
+        <div class="q-follow-ups">
+          <div class="q-follow-ups-label">Follow-up probes</div>
+          <div class="q-follow-up-item">Are you consistently meeting your SLAs, or is it hit-or-miss?</div>
+          <div class="q-follow-up-item">What's your current CSAT score, and is the business happy with it?</div>
+        </div>
+        <div class="q-tags"><span class="q-tag">SLA</span><span class="q-tag">CSAT</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-group">
+    <div class="q-group-header">
+      <span class="q-group-label">Block 2</span>
+      <span class="q-group-title">Approvals & Escalation</span>
+      <span class="q-badge">3 Qs</span>
+    </div>
+
+    <div class="q-card starred" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">SD-06</span>
+        <span class="q-text">What types of requests require approvals, and how are those approval workflows handled today?</span>
+        <span class="q-star">⭐</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">Approval delays are a top fulfillment bottleneck. If they're managing approvals via email chains, that's a very easy win story. JSM supports multi-stage approvals natively with automated notifications.</p>
+        <div class="q-follow-ups">
+          <div class="q-follow-ups-label">Follow-up probes</div>
+          <div class="q-follow-up-item">How often do approvals stall or get lost?</div>
+          <div class="q-follow-up-item">Do approvers get reminded automatically, or does someone have to chase them?</div>
+        </div>
+        <div class="q-tags"><span class="q-tag green">approval workflows</span></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">SD-07</span>
+        <span class="q-text">How are escalations handled — tier-based or team swarming?</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">Tier-based escalation = Gartner's documented slow-support problem. Swarming = JSM's collaborative model. This is a great setup for the "collaborative hub" narrative and showing how JSM aligns with modern DevOps teams.</p>
+        <div class="q-tags"><span class="q-tag green">swarming model</span><span class="q-tag">org design</span></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">SD-08</span>
+        <span class="q-text">Do you have any integrations between your service catalog and procurement or asset systems?</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">Surfaces the Insight (Asset Management) opportunity within JSM. If they're manually cross-referencing procurement and asset data, JSM + Insight closes that loop.</p>
+        <div class="q-tags"><span class="q-tag">integration</span><span class="q-tag green">Insight / ITAM</span></div>
+      </div>
+    </div>
+  </div>
+</div><!-- /service-desk -->
+
+<!-- ====== INCIDENTS ====== -->
+<div class="section" id="incidents">
+  <div class="phase-intro">
+    <div class="phase-icon">🚨</div>
+    <div>
+      <h2>Incident & Problem Management</h2>
+      <p>Major incident response is where JSM earns its keep. Probe for collaboration gaps, post-mortems, and alert integration — each is a JSM proof point.</p>
+    </div>
+  </div>
+
+  <div class="q-group">
+    <div class="q-group-header">
+      <span class="q-group-label">Incident</span>
+      <span class="q-group-title">Response & Recovery</span>
+      <span class="q-badge">5 Qs</span>
+    </div>
+
+    <div class="q-card starred" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">INC-01</span>
+        <span class="q-text">Walk me through your response to a recent major incident — from detection to resolution.</span>
+        <span class="q-star">⭐</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">The best story-based question in the playbook. Listen for: delayed detection, unclear escalation paths, too many Slack threads, no single source of truth, slow stakeholder comms. Each is a JSM incident management story.</p>
+        <div class="q-follow-ups">
+          <div class="q-follow-ups-label">Follow-up probes</div>
+          <div class="q-follow-up-item">How long did it take to declare a major incident once the alert fired?</div>
+          <div class="q-follow-up-item">How did you communicate status to affected stakeholders during the incident?</div>
+          <div class="q-follow-up-item">How do you track resolution steps so the team can repeat them?</div>
+        </div>
+        <div class="q-tags"><span class="q-tag red">major incident</span><span class="q-tag green">JSM incident mgmt</span></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">INC-02</span>
+        <span class="q-text">What types of alert-driven incidents do your teams currently respond to, and how do alerts flow into your ITSM?</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">Surfaces monitoring integration opportunity. JSM integrates with tools like PagerDuty, OpsGenie (also Atlassian), Datadog, and others to auto-create incidents from alerts.</p>
+        <div class="q-tags"><span class="q-tag">alert integration</span><span class="q-tag green">OpsGenie / JSM</span></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">INC-03</span>
+        <span class="q-text">How easy is it for your service desk to escalate a user-reported issue to the right engineering or ops team?</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">Cross-team escalation friction is a hallmark of siloed ITSM. JSM's Jira platform connection means service desk and engineering teams share context — no re-keying data across systems.</p>
+        <div class="q-tags"><span class="q-tag">escalation</span><span class="q-tag green">JSM + Jira SW</span></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">INC-04</span>
+        <span class="q-text">How do teams collaborate during active incident response?</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">War-room style = Slack + email chaos. JSM's incident management centralizes comms, tracks timeline, and auto-syncs with Slack so context isn't lost.</p>
+        <div class="q-tags"><span class="q-tag">collaboration</span><span class="q-tag green">Slack sync</span></div>
+      </div>
+    </div>
+
+    <div class="q-card starred" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">INC-05</span>
+        <span class="q-text">Do you have a problem management practice? What does a post-incident review look like for you?</span>
+        <span class="q-star">⭐</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">Most teams have immature problem management. "We do a retro when it's really bad" is a very common answer. JSM + Confluence enables structured post-mortems with templates, action tracking, and knowledge capture — all linked to the incident record.</p>
+        <div class="q-follow-ups">
+          <div class="q-follow-ups-label">Follow-up probes</div>
+          <div class="q-follow-up-item">Are your post-mortems blameless? Is there a standard format?</div>
+          <div class="q-follow-up-item">Where do the action items from a post-mortem live — do they get tracked?</div>
+        </div>
+        <div class="q-tags"><span class="q-tag">problem mgmt</span><span class="q-tag green">Confluence postmortem</span></div>
+      </div>
+    </div>
+  </div>
+</div><!-- /incidents -->
+
+<!-- ====== CHANGE ====== -->
+<div class="section" id="change">
+  <div class="phase-intro">
+    <div class="phase-icon">🔄</div>
+    <div>
+      <h2>Change Management</h2>
+      <p>Change is where IT and dev teams collide. JSM's change management connects CI/CD pipelines to CAB approvals — a compelling story for any team running DevOps.</p>
+    </div>
+  </div>
+
+  <div class="q-group">
+    <div class="q-group-header">
+      <span class="q-group-label">Change</span>
+      <span class="q-group-title">Process & Integration</span>
+      <span class="q-badge">6 Qs</span>
+    </div>
+
+    <div class="q-card starred" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">CHG-01</span>
+        <span class="q-text">How does your IT organization manage production changes today — what tool(s), and what's the process?</span>
+        <span class="q-star">⭐</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">The foundation question. Spreadsheets and email = huge JSM opportunity. Expensive legacy CAB tools = price + rigidity complaint. Developer teams bypassing the process = alignment problem JSM solves.</p>
+        <div class="q-follow-ups">
+          <div class="q-follow-ups-label">Follow-up probes</div>
+          <div class="q-follow-up-item">How do dev teams submit changes — do they use the same system as IT?</div>
+          <div class="q-follow-up-item">How many changes go through per week on average?</div>
+        </div>
+        <div class="q-tags"><span class="q-tag">change process</span><span class="q-tag red">tool audit</span></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">CHG-02</span>
+        <span class="q-text">How do you differentiate between standard, normal, and emergency changes?</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">If they don't distinguish, they're applying the same heavyweight process to routine changes — killing velocity. JSM supports pre-approved standard changes with automatic routing to skip CAB.</p>
+        <div class="q-tags"><span class="q-tag">change types</span><span class="q-tag green">pre-approved changes</span></div>
+      </div>
+    </div>
+
+    <div class="q-card starred" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">CHG-03</span>
+        <span class="q-text">Have you integrated development code changes via CI/CD tools into your change management process?</span>
+        <span class="q-star">⭐</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">The biggest JSM differentiator in change. If they're running CI/CD separately from ITSM, they have visibility gaps and risk. JSM natively integrates with Bitbucket, GitHub, GitLab — change records auto-populate with deployment data.</p>
+        <div class="q-follow-ups">
+          <div class="q-follow-ups-label">Follow-up probes</div>
+          <div class="q-follow-up-item">What CI/CD tools are you using — Jenkins, GitHub Actions, Bitbucket Pipelines?</div>
+          <div class="q-follow-up-item">Can your CAB see what code is actually going out in a change, or do they just see a form?</div>
+        </div>
+        <div class="q-tags"><span class="q-tag green">CI/CD integration</span><span class="q-tag">DevOps</span></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">CHG-04</span>
+        <span class="q-text">Does your organization use a CAB for change approvals — and how would you describe that process?</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">Heavy CAB processes are often a bottleneck. JSM allows dynamic change advisory boards with automated risk scoring to speed approvals without sacrificing governance.</p>
+        <div class="q-tags"><span class="q-tag">CAB</span><span class="q-tag green">risk scoring</span></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">CHG-05</span>
+        <span class="q-text">How do you measure change risk and analyze dependencies before approving a change?</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">Dependency analysis connects to CMDB/Insight — changes that affect a CI automatically surface related configuration items and services. This is a strong story for organizations with complex infrastructure.</p>
+        <div class="q-tags"><span class="q-tag">risk</span><span class="q-tag green">CMDB dependency</span></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">CHG-06</span>
+        <span class="q-text">How do you capture and retain knowledge from a change — especially when it fails or has unexpected outcomes?</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">Failed change knowledge is almost always lost. JSM + Confluence can link change records to knowledge articles automatically, creating an institutional memory that survives team turnover.</p>
+        <div class="q-tags"><span class="q-tag green">knowledge capture</span><span class="q-tag">Confluence</span></div>
+      </div>
+    </div>
+  </div>
+</div><!-- /change -->
+
+<!-- ====== ASSETS ====== -->
+<div class="section" id="assets">
+  <div class="phase-intro">
+    <div class="phase-icon">📦</div>
+    <div>
+      <h2>Asset & Configuration Management</h2>
+      <p>Insight (JSM's native ITAM module) turns asset management from a spreadsheet chore into a live operational intelligence layer. These questions find the pain.</p>
+    </div>
+  </div>
+
+  <div class="q-group">
+    <div class="q-group-header">
+      <span class="q-group-label">ITAM / CMDB</span>
+      <span class="q-group-title">Tracking & Integration</span>
+      <span class="q-badge">6 Qs</span>
+    </div>
+
+    <div class="q-card starred" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">AST-01</span>
+        <span class="q-text">What types of assets do you track — hardware, software, cloud, facilities — and how do you track them today?</span>
+        <span class="q-star">⭐</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">Spreadsheets are the #1 answer. That's the pain. Probe for scale — how many assets, how often they change. Insight handles physical, software, and cloud CIs in one graph model.</p>
+        <div class="q-follow-ups">
+          <div class="q-follow-ups-label">Follow-up probes</div>
+          <div class="q-follow-up-item">Roughly how many assets are you managing total?</div>
+          <div class="q-follow-up-item">How often is that data wrong or out of date?</div>
+        </div>
+        <div class="q-tags"><span class="q-tag">asset types</span><span class="q-tag green">Insight</span></div>
+      </div>
+    </div>
+
+    <div class="q-card starred" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">AST-02</span>
+        <span class="q-text">How is asset information referenced within your support practices — incidents, changes, requests?</span>
+        <span class="q-star">⭐</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">This is the killer question. If assets aren't linked to tickets, agents are wasting time asking "what device are you on?" JSM + Insight lets agents see the customer's assets directly on the ticket — instantly closing that gap.</p>
+        <div class="q-follow-ups">
+          <div class="q-follow-ups-label">Follow-up probes</div>
+          <div class="q-follow-up-item">When an incident comes in, can your agents see the affected asset's history without leaving the ticket?</div>
+          <div class="q-follow-up-item">Do you link assets to change records to understand blast radius?</div>
+        </div>
+        <div class="q-tags"><span class="q-tag red">key pain point</span><span class="q-tag green">Insight on ticket</span></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">AST-03</span>
+        <span class="q-text">How much of your asset record management is manual vs. automated?</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">Manual = stale data + wasted time. Discovery tool integrations (SCCM, Jamf, Snipe-IT, Device42) can auto-sync into Insight. That's a strong automation story.</p>
+        <div class="q-tags"><span class="q-tag">discovery tools</span><span class="q-tag green">auto-sync</span></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">AST-04</span>
+        <span class="q-text">Do you have any regulatory or compliance requirements around asset tracking — SOX, software audits, etc.?</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">Compliance requirements add urgency. Insight's audit trail and licensing reconciliation features directly address SAM/compliance needs.</p>
+        <div class="q-tags"><span class="q-tag red">compliance</span><span class="q-tag green">SAM / audit</span></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">AST-05</span>
+        <span class="q-text">How does your CMDB reflect service dependency mapping — which services depend on which infrastructure?</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">Service dependency maps are a JSM Insight differentiator. Most teams have partial or nonexistent maps. The "blast radius" story — understanding what breaks when a CI fails — resonates strongly with ops and infra teams.</p>
+        <div class="q-tags"><span class="q-tag green">dependency mapping</span><span class="q-tag">CMDB</span></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">AST-06</span>
+        <span class="q-text">What would ideal asset management look like for your team — and what would it unlock?</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">Future-state visioning. Let them describe the dream, then map it to JSM + Insight. This becomes your demo agenda.</p>
+        <div class="q-tags"><span class="q-tag">future state</span><span class="q-tag">demo prep</span></div>
+      </div>
+    </div>
+  </div>
+</div><!-- /assets -->
+
+<!-- ====== KNOWLEDGE ====== -->
+<div class="section" id="knowledge">
+  <div class="phase-intro">
+    <div class="phase-icon">📚</div>
+    <div>
+      <h2>Knowledge Management</h2>
+      <p>Knowledge is the multiplier. JSM + Confluence is a native shift-left story — surfacing answers before tickets are created. Find out where their knowledge falls apart.</p>
+    </div>
+  </div>
+
+  <div class="q-group">
+    <div class="q-group-header">
+      <span class="q-group-label">Knowledge</span>
+      <span class="q-group-title">Creation & Usage</span>
+      <span class="q-badge">4 Qs</span>
+    </div>
+
+    <div class="q-card starred" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">KM-01</span>
+        <span class="q-text">How does your team currently create, maintain, and surface knowledge for both agents and end users?</span>
+        <span class="q-star">⭐</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">Most teams have an aging SharePoint or a disconnected knowledge base that nobody maintains. The Confluence + JSM story — where agents author articles directly from tickets and users get knowledge surfaced in the portal — is genuinely differentiated.</p>
+        <div class="q-follow-ups">
+          <div class="q-follow-ups-label">Follow-up probes</div>
+          <div class="q-follow-up-item">How often is your knowledge base updated?</div>
+          <div class="q-follow-up-item">Can end users find answers without opening a ticket?</div>
+          <div class="q-follow-up-item">Do your agents have access to knowledge while they're working a ticket?</div>
+        </div>
+        <div class="q-tags"><span class="q-tag green">Confluence + JSM</span><span class="q-tag">shift left</span></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">KM-02</span>
+        <span class="q-text">What are the most common types of knowledge your team uses — KB articles, known errors, runbooks, post-mortems?</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">Maps directly to Confluence template library. Incident runbooks and post-mortem templates are already built into Confluence — a fast value story.</p>
+        <div class="q-tags"><span class="q-tag">templates</span><span class="q-tag green">Confluence</span></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">KM-03</span>
+        <span class="q-text">What's the biggest challenge your team faces in managing knowledge today?</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">Common answers: "nobody updates it," "it's in too many places," "agents don't trust it." Each maps to a Confluence capability — versioning, centralization, and agent-facing knowledge suggestions in JSM.</p>
+        <div class="q-tags"><span class="q-tag red">knowledge debt</span></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">KM-04</span>
+        <span class="q-text">Is there a feedback loop between tickets and knowledge — do resolved tickets automatically trigger knowledge creation?</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">Almost nobody has this. JSM lets agents flag a resolved ticket to spawn a knowledge article in Confluence directly from the resolution — the knowledge-centered service desk in action.</p>
+        <div class="q-tags"><span class="q-tag green">KCS / knowledge loop</span></div>
+      </div>
+    </div>
+  </div>
+</div><!-- /knowledge -->
+
+<!-- ====== STRATEGY ====== -->
+<div class="section" id="strategy">
+  <div class="phase-intro">
+    <div class="phase-icon">🧭</div>
+    <div>
+      <h2>ITSM Framework & Strategy</h2>
+      <p>Framework questions position you as a trusted advisor, not a vendor. Understanding where they are on the ITIL maturity curve shapes your entire proposal.</p>
+    </div>
+  </div>
+
+  <div class="q-group">
+    <div class="q-group-header">
+      <span class="q-group-label">Strategy</span>
+      <span class="q-group-title">Frameworks & Maturity</span>
+      <span class="q-badge">4 Qs</span>
+    </div>
+
+    <div class="q-card starred" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">STR-01</span>
+        <span class="q-text">What ITSM framework have you adopted — ITIL, IT4IT, COBIT — and which version?</span>
+        <span class="q-star">⭐</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">ITIL v3 is the most common. ITIL 4 interest is growing — it emphasizes value streams and DevOps alignment, which JSM is built for. Knowing their framework version tells you how sophisticated they are and whether you need to educate or just align.</p>
+        <div class="q-follow-ups">
+          <div class="q-follow-ups-label">Follow-up probes</div>
+          <div class="q-follow-up-item">Are you considering moving to ITIL 4, or still on v3?</div>
+          <div class="q-follow-up-item">Who in your org drives framework adoption — an internal ITSM team, a consultant, or the tool vendor?</div>
+        </div>
+        <div class="q-tags"><span class="q-tag">ITIL 4</span><span class="q-tag green">advisory opp</span></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">STR-02</span>
+        <span class="q-text">Are there additional IT practices you need to consider beyond the core set — release management, demand management, portfolio?</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">Release management is the most common add. Demand management and portfolio are signals of IT maturity and often indicate a larger Atlassian footprint opportunity (Jira Align, Advanced Roadmaps).</p>
+        <div class="q-tags"><span class="q-tag">scope expansion</span><span class="q-tag green">Jira Align</span></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">STR-03</span>
+        <span class="q-text">How would you describe IT's maturity across the practices you've mentioned — are they established, emerging, or aspirational?</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">Self-assessment calibrates your proposal. "Emerging" practices = they need best-practice guidance + a tool. "Established" = they need a better tool. "Aspirational" = they need a roadmap + a tool.</p>
+        <div class="q-tags"><span class="q-tag">maturity mapping</span><span class="q-tag">proposal design</span></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">STR-04</span>
+        <span class="q-text">If we fast-forward 12 months and the implementation is a success — what does that look like for your team and the business?</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="q-body">
+        <p class="q-context">The future-state question. Surfaces the ROI story in their own words. Use their answer verbatim in your business case. This also surfaces executive-level success metrics you can track back to.</p>
+        <div class="q-tags"><span class="q-tag green">success metrics</span><span class="q-tag">ROI story</span></div>
+      </div>
+    </div>
+  </div>
+</div><!-- /strategy -->
+
+<!-- ====== TIPS ====== -->
+<div class="section" id="tips">
+  <div class="phase-intro">
+    <div class="phase-icon">💡</div>
+    <div>
+      <h2>Discovery Tips & Opportunity Scoring</h2>
+      <p>Use the scoring guide below during or immediately after discovery to assess deal strength and identify which JSM capabilities to prioritize in your demo.</p>
+    </div>
+  </div>
+
+  <div class="scorecard-grid">
+    <div class="score-card">
+      <h3>Request Management Signal</h3>
+      <div class="score-row"><span class="score-label">Email-heavy support</span><div class="score-dots"><div class="dot green filled"></div><div class="dot green filled"></div><div class="dot green filled"></div></div></div>
+      <div class="score-row"><span class="score-label">Low catalog adoption</span><div class="score-dots"><div class="dot green filled"></div><div class="dot green filled"></div><div class="dot filled"></div></div></div>
+      <div class="score-row"><span class="score-label">Manual approval chains</span><div class="score-dots"><div class="dot green filled"></div><div class="dot green filled"></div><div class="dot filled"></div></div></div>
+      <div class="score-row"><span class="score-label">No automation</span><div class="score-dots"><div class="dot green filled"></div><div class="dot filled"></div><div class="dot filled"></div></div></div>
+    </div>
+    <div class="score-card">
+      <h3>Incident Management Signal</h3>
+      <div class="score-row"><span class="score-label">Slow major incident response</span><div class="score-dots"><div class="dot warn filled"></div><div class="dot warn filled"></div><div class="dot warn filled"></div></div></div>
+      <div class="score-row"><span class="score-label">No alert integration</span><div class="score-dots"><div class="dot warn filled"></div><div class="dot warn filled"></div><div class="dot filled"></div></div></div>
+      <div class="score-row"><span class="score-label">Weak post-mortems</span><div class="score-dots"><div class="dot warn filled"></div><div class="dot filled"></div><div class="dot filled"></div></div></div>
+      <div class="score-row"><span class="score-label">No problem mgmt practice</span><div class="score-dots"><div class="dot warn filled"></div><div class="dot filled"></div><div class="dot filled"></div></div></div>
+    </div>
+    <div class="score-card">
+      <h3>Change Management Signal</h3>
+      <div class="score-row"><span class="score-label">No CI/CD integration</span><div class="score-dots"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div></div></div>
+      <div class="score-row"><span class="score-label">Heavy CAB process</span><div class="score-dots"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div></div></div>
+      <div class="score-row"><span class="score-label">Dev/IT tool mismatch</span><div class="score-dots"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div></div></div>
+    </div>
+    <div class="score-card">
+      <h3>Deal Expansion Signals</h3>
+      <div class="score-row"><span class="score-label">Existing Jira SW users</span><div class="score-dots"><div class="dot green filled"></div><div class="dot green filled"></div><div class="dot green filled"></div></div></div>
+      <div class="score-row"><span class="score-label">ITIL 4 interest</span><div class="score-dots"><div class="dot green filled"></div><div class="dot green filled"></div><div class="dot filled"></div></div></div>
+      <div class="score-row"><span class="score-label">Multi-practice scope</span><div class="score-dots"><div class="dot green filled"></div><div class="dot green filled"></div><div class="dot filled"></div></div></div>
+      <div class="score-row"><span class="score-label">Compliance requirements</span><div class="score-dots"><div class="dot green filled"></div><div class="dot filled"></div><div class="dot filled"></div></div></div>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-icon">🎙</div>
+    <div>
+      <h3>Always lead with curiosity, not demos</h3>
+      <p>Resist the urge to pitch during discovery. Every time you explain a JSM feature before they've named the pain, you lose credibility. Capture the pain, confirm it, then promise to address it in the demo. The discovery conversation IS your competitive advantage.</p>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-icon">⭐</div>
+    <div>
+      <h3>Non-negotiable questions — never leave without these 5</h3>
+      <p><strong>O-04</strong> (current vendor sentiment) · <strong>O-05</strong> (decision drivers) · <strong>O-08</strong> (support structure) · <strong>SD-02</strong> (catalog quality) · <strong>INC-05</strong> (problem mgmt / post-mortems). These five give you enough to build a compelling, personalized demo narrative.</p>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-icon">🔗</div>
+    <div>
+      <h3>Connect IT to dev at every opportunity</h3>
+      <p>The most powerful JSM differentiator is the Jira platform connection — dev teams and IT teams on one platform. Every question that reveals a dev/IT gap (change management, incident escalation, CI/CD) is an opportunity to tell this story. Ask: "Do your dev and IT teams share any tooling today?"</p>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-icon">📋</div>
+    <div>
+      <h3>Use this playbook to build your pre-call hypothesis</h3>
+      <p>Before the call, review what you know about the account and pre-answer as many questions as possible using public info (company size, industry, tech stack on LinkedIn). Walk in with a hypothesis: "I think your top pain is X because Y." Opening with a hypothesis shows preparation and shortens time to trust.</p>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-icon">📊</div>
+    <div>
+      <h3>Capture notes in the Opportunity Notes Template format</h3>
+      <p>After discovery, structure your notes by practice area with: (1) current state, (2) pain/challenge, (3) desired future state, and (4) JSM capability that addresses it. This becomes your demo script and your champion's internal justification document.</p>
+    </div>
+  </div>
+</div><!-- /tips -->
+
+</main>
+
+<script>
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+  }
+  function toggleQ(card) {
+    card.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
